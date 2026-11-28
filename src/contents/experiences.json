@@ -1,5 +1,13 @@
 [
     {
+        "position": "Volontario",
+        "company": "Informatici di Quartiere",
+        "companyUrl": "https://informaticidiquartiere.org/",
+        "workExperience": "Member",
+        "startDate": "2026-11-17",
+        "location": "Remote"
+    },
+    {
         "position": "Senior Full Stack Developer",
         "company": "Altuofianco",
         "companyUrl": "https://www.altuofianco.it/",
