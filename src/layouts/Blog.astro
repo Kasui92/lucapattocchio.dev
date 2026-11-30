@@ -1,0 +1,118 @@
+---
+import type { BlogLayoutProps } from '@jaamd/jaab/layout'
+import BlogMeta from '@jaamd/jaab/components/BlogMeta.astro'
+import TerminalHeading from '@/components/TerminalHeading.astro'
+import Layout from '@/layouts/Layout.astro'
+
+const props = Astro.props as BlogLayoutProps
+
+/** A post's file name, as the terminal shows it. */
+const file = (href: string) => {
+    return href.replace(/\/$/, '').split('/').at(-1)
+}
+---
+
+<Layout page="blog">
+    <Fragment slot="head">
+        <title>{props.meta.head.title}</title>
+        <BlogMeta {...props.meta} />
+    </Fragment>
+
+    {props.kind === 'index' ? (
+        <div class="space-y-16">
+            <section class="container flex flex-col items-center">
+                <TerminalHeading as="h1" command="cat" args="~/blog/README.md" />
+                <div class="jaamd-content text-muted-foreground text-md mt-4 w-full text-justify leading-7">
+                    <slot />
+                </div>
+            </section>
+
+            <section class="container flex flex-col items-center">
+                <TerminalHeading as="h2" command="tail -f" args="~/blog/posts.log" />
+                {props.posts.length === 0 ? (
+                    <p class="text-subtle-foreground mt-4 w-full font-mono text-sm leading-7">
+                        # no articles yet, check back later
+                    </p>
+                ) : (
+                    <ol class="mt-4 w-full space-y-6">
+                        {props.posts.map((post) => (
+                            <li>
+                                <div class="flex flex-wrap items-baseline gap-x-3">
+                                    <time class="text-subtle-foreground font-mono text-xs" datetime={post.day}>
+                                        {post.day}
+                                    </time>
+                                    <a
+                                        class="underline-transition text-primary after:bg-primary text-base font-semibold"
+                                        href={post.href}
+                                    >
+                                        {post.title}
+                                    </a>
+                                </div>
+                                {post.description && (
+                                    <p class="text-muted-foreground mt-1 text-sm">{post.description}</p>
+                                )}
+                            </li>
+                        ))}
+                    </ol>
+                )}
+                <p class="text-subtle-foreground mt-2 w-full font-mono text-sm leading-7">
+                    #{' '}
+                    {props.newerHref && (
+                        <>
+                            <a class="text-muted-foreground" href={props.newerHref}>
+                                cd ..
+                            </a>{' '}
+                            ·{' '}
+                        </>
+                    )}
+                    {props.olderHref && (
+                        <>
+                            <a class="text-muted-foreground" href={props.olderHref}>
+                                less ~/blog/page/{props.page + 1}
+                            </a>{' '}
+                            ·{' '}
+                        </>
+                    )}
+                    {props.feedHref && (
+                        <a class="text-muted-foreground" href={props.feedHref}>
+                            rss.xml
+                        </a>
+                    )}
+                </p>
+            </section>
+        </div>
+    ) : (
+        <div>
+            <p class="w-full font-mono text-lg font-bold">
+                <span class="text-green select-none" aria-hidden="true">
+                    ❯
+                </span>{' '}
+                <span class="text-foreground">cat</span>{' '}
+                <span class="text-secondary">~/blog/{file(props.post.href)}.md</span>
+            </p>
+
+            <div class="text-subtle-foreground mt-6 mb-2 flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs">
+                <time datetime={props.post.day}>{props.post.day}</time>
+                <span>{props.post.readingTime} min</span>
+            </div>
+
+            <article class="jaamd-content">
+                {!props.ownHeading && <h1>{props.post.title}</h1>}
+                <slot />
+            </article>
+
+            <p class="mt-10 font-mono text-sm leading-7">
+                <span class="text-green select-none" aria-hidden="true">
+                    ❯
+                </span>{' '}
+                <a
+                    class="underline-transition text-primary after:bg-primary font-semibold"
+                    href={props.indexHref}
+                    title="Back to the blog"
+                >
+                    cd ~/blog
+                </a>
+            </p>
+        </div>
+    )}
+</Layout>

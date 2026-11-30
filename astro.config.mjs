@@ -1,7 +1,7 @@
 import { fileURLToPath } from 'url'
 import cloudflare from '@astrojs/cloudflare'
 import react from '@astrojs/react'
-import jaamd from '@jaamd/astro'
+import jaab from '@jaamd/jaab'
 import tailwindcss from '@tailwindcss/vite'
 // @ts-check
 import { defineConfig } from 'astro/config'
@@ -34,8 +34,12 @@ export default defineConfig({
     },
 
     integrations: [
-        jaamd({
+        ...jaab({
+            title: 'Luca Pattocchio',
+            description: 'Abstruse reflections and useless thoughts.',
             theme: { light: 'rose-pine-dawn', dark: 'rose-pine' },
+            routeBase: '/blog',
+            layout: './src/layouts/Blog.astro',
         }),
         react(),
     ],
