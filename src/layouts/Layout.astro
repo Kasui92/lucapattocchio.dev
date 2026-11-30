@@ -19,35 +19,37 @@ const avatar = await getAvatar()
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width" />
-        <meta
-            name="description"
-            content="Passionate Full-Stack Developer always ready to tackle new challenges with a keyboard and plenty of coffee."
-        />
-        <title>Luca Pattocchio (Kasui92)</title>
+        <slot name="head">
+            <meta
+                name="description"
+                content="Passionate Full-Stack Developer always ready to tackle new challenges with a keyboard and plenty of coffee."
+            />
+            <title>Luca Pattocchio (Kasui92)</title>
+
+            <!-- Open Graph Meta Tags -->
+            <meta property="og:url" content="https://lucapattocchio.dev" />
+            <meta property="og:type" content="website" />
+            <meta property="og:title" content="Luca Pattocchio (Kasui92)" />
+            <meta
+                property="og:description"
+                content="Passionate Full-Stack Developer always ready to tackle new challenges with a keyboard and plenty of coffee."
+            />
+            <meta property="og:image" content="https://lucapattocchio.dev/og-image.png" />
+
+            <!-- Twitter Meta Tags -->
+            <meta name="twitter:card" content="summary_large_image" />
+            <meta property="twitter:domain" content="lucapattocchio.dev" />
+            <meta property="twitter:url" content="https://lucapattocchio.dev" />
+            <meta name="twitter:title" content="Luca Pattocchio (Kasui92)" />
+            <meta
+                name="twitter:description"
+                content="Passionate Full-Stack Developer always ready to tackle new challenges with a keyboard and plenty of coffee."
+            />
+            <meta name="twitter:image" content="https://lucapattocchio.dev/og-image.png" />
+        </slot>
         <link rel="icon" type="image/jpeg" href="/profile-square.jpg" />
         <link rel="apple-touch-icon" href="/profile-square.jpg" />
         <link rel="me" href="https://social.umoja.it/@kasui92" />
-
-        <!-- Open Graph Meta Tags -->
-        <meta property="og:url" content="https://lucapattocchio.dev" />
-        <meta property="og:type" content="website" />
-        <meta property="og:title" content="Luca Pattocchio (Kasui92)" />
-        <meta
-            property="og:description"
-            content="Passionate Full-Stack Developer always ready to tackle new challenges with a keyboard and plenty of coffee."
-        />
-        <meta property="og:image" content="https://lucapattocchio.dev/og-image.png" />
-
-        <!-- Twitter Meta Tags -->
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta property="twitter:domain" content="lucapattocchio.dev" />
-        <meta property="twitter:url" content="https://lucapattocchio.dev" />
-        <meta name="twitter:title" content="Luca Pattocchio (Kasui92)" />
-        <meta
-            name="twitter:description"
-            content="Passionate Full-Stack Developer always ready to tackle new challenges with a keyboard and plenty of coffee."
-        />
-        <meta name="twitter:image" content="https://lucapattocchio.dev/og-image.png" />
 
         <meta name="generator" content={Astro.generator} />
 
