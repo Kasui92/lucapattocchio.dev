@@ -33,7 +33,7 @@
         "oxfmt": "^0.75.0",
         "oxlint": "^1.94.0",
         "vite-plugin-svgr": "^5.2.0",
-        "wrangler": "^4.166.0"
+        "wrangler": "^4.170.0"
     },
     "lint-staged": {
         "*.{js,jsx,ts,tsx,mjs,cjs}": "pnpm run lint"
