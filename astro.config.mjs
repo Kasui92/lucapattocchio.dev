@@ -6,10 +6,11 @@ import tailwindcss from '@tailwindcss/vite'
 // @ts-check
 import { defineConfig } from 'astro/config'
 import svgr from 'vite-plugin-svgr'
+import jaabConfig from './jaab.config.ts'
 
 // https://astro.build/config
 export default defineConfig({
-    site: 'https://lucapattocchio.dev',
+    site: jaabConfig.site,
     base: '/',
 
     vite: {
@@ -33,16 +34,7 @@ export default defineConfig({
         },
     },
 
-    integrations: [
-        ...jaab({
-            title: 'Luca Pattocchio',
-            description: 'Abstruse reflections and useless thoughts.',
-            theme: { light: 'rose-pine-dawn', dark: 'rose-pine' },
-            routeBase: '/blog',
-            layout: './src/layouts/Blog.astro',
-        }),
-        react(),
-    ],
+    integrations: [...jaab(jaabConfig), react()],
 
     adapter: cloudflare({
         prerenderEnvironment: 'node',

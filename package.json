@@ -16,7 +16,7 @@
     "dependencies": {
         "@astrojs/cloudflare": "^14.4.9",
         "@astrojs/react": "^7.1.9",
-        "@jaamd/jaab": "^1.2.0",
+        "@jaamd/jaab": "^1.2.1",
         "@tailwindcss/vite": "^4.3.5",
         "@types/react": "^19.3.0",
         "@types/react-dom": "^19.3.0",
