@@ -1,0 +1,44 @@
+---
+import type { BlogLayoutProps } from '@jaamd/jaab/layout'
+
+type LocaleAlternate = BlogLayoutProps['alternates'][number]
+
+interface Props {
+    /** The languages the post is written in, its own included. */
+    alternates: LocaleAlternate[]
+    /** The code of the language shown. */
+    current: string
+    label: string
+}
+
+const { alternates, current, label } = Astro.props
+---
+
+<nav
+    aria-label={label}
+    class="border-border-strong bg-surface/60 flex shrink-0 items-center gap-0.5 rounded-full border p-0.5 font-mono text-xs font-semibold shadow-sm"
+>
+    {alternates.map((alternate) => {
+        const code = alternate.locale.code
+
+        if (code === current) {
+            return (
+                <span class="bg-primary text-background rounded-full px-2.5 py-1 uppercase" aria-current="page">
+                    {code}
+                </span>
+            )
+        }
+
+        return (
+            <a
+                class="text-muted-foreground hover:text-primary rounded-full px-2.5 py-1 uppercase transition-colors duration-300"
+                href={alternate.href}
+                hreflang={alternate.locale.tag}
+                lang={alternate.locale.tag}
+                title={alternate.locale.name}
+            >
+                {code}
+            </a>
+        )
+    })}
+</nav>

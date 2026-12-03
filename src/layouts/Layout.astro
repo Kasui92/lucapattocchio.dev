@@ -7,15 +7,16 @@ import '@/assets/styles/global.css'
 
 interface Props {
     page: string
+    lang?: string
 }
 
-const { page } = Astro.props
+const { page, lang = 'en' } = Astro.props
 
 const avatar = await getAvatar()
 ---
 
 <!doctype html>
-<html lang="en" class="dark scroll-smooth" data-theme="dark">
+<html lang={lang} class="dark scroll-smooth" data-theme="dark">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width" />

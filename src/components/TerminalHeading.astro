@@ -1,14 +1,17 @@
 ---
+import { tw } from '@/libs/merge'
+
 interface Props {
     command: string
     args?: string
     as?: 'h1' | 'h2' | 'h3'
+    class?: string
 }
 
-const { command, args, as: Tag = 'h3' } = Astro.props
+const { command, args, as: Tag = 'h3', class: className } = Astro.props
 ---
 
-<Tag class="w-full font-mono text-lg font-bold">
+<Tag class={tw('w-full font-mono text-lg font-bold', className)}>
     <span class="text-green select-none" aria-hidden="true">
         ❯
     </span>{' '}

@@ -1,10 +1,43 @@
 ---
 import type { BlogLayoutProps } from '@jaamd/jaab/layout'
 import BlogMeta from '@jaamd/jaab/components/BlogMeta.astro'
+import { getIntro } from '@jaamd/jaab/posts'
+import { render } from 'astro:content'
+import LanguageToggle from '@/components/LanguageToggle.astro'
 import TerminalHeading from '@/components/TerminalHeading.astro'
 import Layout from '@/layouts/Layout.astro'
 
 const props = Astro.props as BlogLayoutProps
+
+// The index's header is written once, in English, for every language's list.
+const HEADER_LOCALE = 'en'
+
+const strings = {
+    en: {
+        noPosts: '# no articles yet, check back later',
+        backToBlog: 'Back to the blog',
+        chooseLanguage: 'Language',
+    },
+    it: {
+        noPosts: '# ancora nessun articolo, ripassa più tardi',
+        backToBlog: 'Torna al blog',
+        chooseLanguage: 'Lingua',
+    },
+}
+const t = strings[props.locale as keyof typeof strings] ?? strings.en
+
+// Another language has no intro of its own: its first page borrows the English one.
+const borrowsIntro = props.kind === 'index' && props.page === 1 && props.locale !== HEADER_LOCALE
+let Intro = null
+if (borrowsIntro) {
+    const intro = await getIntro(HEADER_LOCALE)
+    Intro = intro ? (await render(intro as never)).Content : null
+}
+
+// The languages the page exists in; the switch shows only when there is a choice.
+const translations = props.alternates.filter((alternate) => {
+    return alternate.translated
+})
 
 /** A post's file name, as the terminal shows it. */
 const file = (href: string) => {
@@ -12,7 +45,7 @@ const file = (href: string) => {
 }
 ---
 
-<Layout page="blog">
+<Layout page="blog" lang={props.locale}>
     <Fragment slot="head">
         <title>{props.meta.head.title}</title>
         <BlogMeta {...props.meta} />
@@ -20,19 +53,22 @@ const file = (href: string) => {
 
     {props.kind === 'index' ? (
         <div class="space-y-16">
-            <section class="container flex flex-col items-center">
+            <section class="container flex flex-col items-center" lang={HEADER_LOCALE}>
                 <TerminalHeading as="h1" command="cat" args="~/blog/README.md" />
                 <div class="jaamd-content text-muted-foreground text-md mt-4 w-full text-justify leading-7">
-                    <slot />
+                    {Intro ? <Intro /> : <slot />}
                 </div>
             </section>
 
             <section class="container flex flex-col items-center">
-                <TerminalHeading as="h2" command="tail -f" args="~/blog/posts.log" />
+                <div class="flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-3">
+                    <TerminalHeading as="h2" command="tail -f" args="~/blog/posts.log" class="w-auto" />
+                    {translations.length > 1 && (
+                        <LanguageToggle alternates={translations} current={props.locale} label={t.chooseLanguage} />
+                    )}
+                </div>
                 {props.posts.length === 0 ? (
-                    <p class="text-subtle-foreground mt-4 w-full font-mono text-sm leading-7">
-                        # no articles yet, check back later
-                    </p>
+                    <p class="text-subtle-foreground mt-4 w-full font-mono text-sm leading-7">{t.noPosts}</p>
                 ) : (
                     <ol class="mt-4 w-full space-y-6">
                         {props.posts.map((post) => (
@@ -83,13 +119,18 @@ const file = (href: string) => {
         </div>
     ) : (
         <div>
-            <p class="w-full font-mono text-lg font-bold">
-                <span class="text-green select-none" aria-hidden="true">
-                    ❯
-                </span>{' '}
-                <span class="text-foreground">cat</span>{' '}
-                <span class="text-secondary">~/blog/{file(props.post.href)}.md</span>
-            </p>
+            <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+                <p class="font-mono text-lg font-bold">
+                    <span class="text-green select-none" aria-hidden="true">
+                        ❯
+                    </span>{' '}
+                    <span class="text-foreground">cat</span>{' '}
+                    <span class="text-secondary">~/blog/{file(props.post.href)}.md</span>
+                </p>
+                {translations.length > 1 && (
+                    <LanguageToggle alternates={translations} current={props.locale} label={t.chooseLanguage} />
+                )}
+            </div>
 
             <div class="text-subtle-foreground mt-6 mb-2 flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs">
                 <time datetime={props.post.day}>{props.post.day}</time>
@@ -108,7 +149,7 @@ const file = (href: string) => {
                 <a
                     class="underline-transition text-primary after:bg-primary font-semibold"
                     href={props.indexHref}
-                    title="Back to the blog"
+                    title={t.backToBlog}
                 >
                     cd ~/blog
                 </a>
