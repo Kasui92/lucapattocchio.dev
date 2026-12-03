@@ -125,3 +125,30 @@
 :root[data-theme] {
     --jaamd-table-border: var(--border);
 }
+
+/* jaamd has no style for figures: the image keeps its own spacing, the caption sits close below. */
+.jaamd-content figure {
+    margin: 2rem 0;
+
+    /* Markdown wraps the image in a paragraph of its own. */
+    & > p {
+        margin: 0;
+    }
+
+    & img {
+        margin-bottom: 0;
+    }
+
+    & figcaption {
+        margin-top: 0.75rem;
+        text-align: center;
+        font-size: 0.875rem;
+        line-height: 1.5;
+        color: var(--color-subtle-foreground);
+    }
+
+    & figcaption a {
+        color: var(--color-muted-foreground);
+        text-decoration: underline;
+    }
+}
