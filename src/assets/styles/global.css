@@ -121,9 +121,17 @@
     @apply relative cursor-pointer after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:transition-all after:duration-300 hover:after:w-full;
 }
 
-/* jaamd's Rosé Pine draws table borders in the surface colour: invisible on Dawn, faint on the dark side. */
+/* jaamd's Rosé Pine draws these borders in the surface colour: invisible on Dawn, faint on the dark side.
+   Code tabs and details take the frame of a plain code block. Fixed in jaamd after 1.3.0. */
 :root[data-theme] {
     --jaamd-table-border: var(--border);
+    --jaamd-tabs-border: var(--jaamd-pre-border);
+    --jaamd-details-border: var(--jaamd-pre-border);
+}
+
+/* The tab header is the page's own colour on the dark side: a hovered tab lifts to the code's. */
+:root[data-theme='dark'] {
+    --jaamd-tabs-btn-hover-bg: var(--jaamd-pre-bg);
 }
 
 /* jaamd has no style for figures: the image keeps its own spacing, the caption sits close below. */
