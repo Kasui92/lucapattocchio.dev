@@ -2,5 +2,7 @@ allowBuilds:
     esbuild: true
     workerd: true
 minimumReleaseAgeExclude:
-    - miniflare@5.20261023.1-beta
-    - wrangler@4.154.0
+    - '@jaamd/astro@1.3.0'
+    - '@jaamd/core@1.3.0'
+    - '@jaamd/jaab@1.3.0'
+    - '@jaamd/site@1.3.0'
