@@ -19,6 +19,13 @@ tags:
 
 [niri](https://github.com/niri-wm/niri) è un compositor Wayland a tiling scorrevole. Invece di stipare le finestre in una griglia fissa, le dispone in colonne su una striscia orizzontale infinita: aprire una nuova finestra non ridimensiona mai le altre, basta scorrere. Una volta che ci prendi la mano, è difficile tornare indietro.
 
+<figure>
+
+![Un desktop niri con un editor di testo, un video trimmer e un terminale affiancati, in colonne](@/assets/blog/niri-on-debian-trixie/niri-windows.png)
+
+<figcaption>niri con qualche finestra aperta: ognuna è una colonna su una striscia che scorre di lato. (© <a href="https://github.com/niri-wm/niri">niri</a>)</figcaption>
+</figure>
+
 Debian 13 Trixie non include niri nei repository ufficiali, quindi devi portarlo dentro tu. Questa guida segue un percorso, dal metodo più canonico al più comodo:
 
 1. **[Compilare dai sorgenti](#percorso-1-compilare-dai-sorgenti-il-metodo-canonico)**: il metodo di riferimento della [wiki ufficiale di niri](https://github.com/niri-wm/niri/wiki). Anche se alla fine userai i pacchetti, leggilo: spiega ogni pezzo di una sessione niri.
@@ -160,6 +167,13 @@ Ora hai un niri canonico e vanilla. Salta al [primo avvio](#primo-avvio-e-verifi
 Se hai sentito parlare di **DankMaterialShell (DMS)**: dalla versione 2.0 si chiama **[Dux Shell](https://duxlabs.dev/blog/v2-0-release)**, e la suite Dank Linux ora è **Dux Labs**. La CLI `dms` e i nomi dei pacchetti sono rimasti, quindi la maggior parte dei comandi ti sembrerà familiare.
 
 Dux Shell è una shell desktop completa costruita su Quickshell: barra, launcher, notifiche, blocco schermo, centro di controllo, temi. Il repository di Dux Labs distribuisce anche **niri** per Debian, quindi è il modo più rapido per arrivare a un desktop niri completo. È anche la shell che la [wiki di niri suggerisce](https://github.com/niri-wm/niri/wiki/Getting-Started#quick-start) per un'esperienza pronta all'uso.
+
+<figure>
+
+![La dashboard di Dux Shell: orologio, meteo, calendario, indicatori di sistema e lettore multimediale, con l'utente indicato come su niri](@/assets/blog/niri-on-debian-trixie/dux-shell-dashboard.png)
+
+<figcaption>La dashboard di Dux Shell, su niri. (© <a href="https://github.com/duxlabs-dev/dux-shell">Dux Labs</a>)</figcaption>
+</figure>
 
 ### 2.1 Installare Quickshell da trixie-backports
 
@@ -397,6 +411,13 @@ dms doctor                        # diagnostica integrata di Dux Shell
 | `Super+Shift+E`                 | Esci da niri                          |
 
 L'elenco completo è nella [pagina Getting Started](https://github.com/niri-wm/niri/wiki/Getting-Started#main-default-hotkeys). La configurazione sta in `~/.config/niri/config.kdl`, e niri la ricarica al volo a ogni salvataggio. Parti dall'[introduzione alla configurazione](https://github.com/niri-wm/niri/wiki/Configuration:-Introduction), poi esplora [scorciatoie](https://github.com/niri-wm/niri/wiki/Configuration:-Key-Bindings), [layout](https://github.com/niri-wm/niri/wiki/Configuration:-Layout) e [regole delle finestre](https://github.com/niri-wm/niri/wiki/Configuration:-Window-Rules).
+
+<figure>
+
+![L'Overview di niri: gli spazi di lavoro impilati in verticale, rimpiccioliti, ognuno con la sua fila di finestre](@/assets/blog/niri-on-debian-trixie/niri-overview.png)
+
+<figcaption>L'Overview rimpicciolisce tutti gli spazi di lavoro e le loro finestre, impilati in verticale. (© <a href="https://github.com/niri-wm/niri#features">niri</a>)</figcaption>
+</figure>
 
 ---
 
