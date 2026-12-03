@@ -120,3 +120,8 @@
 @utility underline-transition {
     @apply relative cursor-pointer after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:transition-all after:duration-300 hover:after:w-full;
 }
+
+/* jaamd's Rosé Pine draws table borders in the surface colour: invisible on Dawn, faint on the dark side. */
+:root[data-theme] {
+    --jaamd-table-border: var(--border);
+}
