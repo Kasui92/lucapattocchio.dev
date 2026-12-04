@@ -38,13 +38,5 @@
         "icon": "youtube",
         "group": "social",
         "order": 5
-    },
-    {
-        "id": "mail",
-        "label": "Mail",
-        "url": "mailto:info@lucapattocchio.dev",
-        "icon": "mail",
-        "group": "contact",
-        "order": 6
     }
 ]
