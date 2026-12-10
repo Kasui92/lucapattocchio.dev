@@ -32,7 +32,7 @@ const hash = shortHash(`${experience.company}${experience.startDate}`)
                 <span class="text-foreground text-base font-semibold">{experience.company}</span>
             )}
             {!experience.endDate && (
-                <span class="font-mono text-xs">
+                <span class="w-full font-mono text-xs md:w-auto">
                     (<span class="text-secondary">HEAD</span> -&gt; <span class="text-purple">main</span>)
                 </span>
             )}
