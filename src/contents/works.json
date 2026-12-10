@@ -1,12 +1,5 @@
 [
     {
-        "title": "jaad",
-        "description": "Just Another Astro Docs",
-        "image": "../assets/projects/jaad.png",
-        "url": "https://jaamd.org",
-        "category": "tools"
-    },
-    {
         "title": "jaamd",
         "description": "Just Another Astro Markdown",
         "image": "../assets/projects/jaamd.png",
