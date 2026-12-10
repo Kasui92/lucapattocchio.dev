@@ -9,6 +9,7 @@
 - **Deployment**: [Cloudflare Workers](https://www.cloudflare.com/developer-platform/products/workers/)
 - **Styling**: [Tailwind CSS](https://tailwindcss.com)
 - **Icons**: [Tabler Icons](https://tabler.io/icons)
+- **Blog**: JAAB by [JAAMD](https://jaamd.org)
 
 ## Running Locally
 
