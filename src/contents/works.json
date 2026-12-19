@@ -1,5 +1,12 @@
 [
     {
+        "title": "scirocco",
+        "description": "Debian stable with the Niri compositor and Dux Shell, ready from the first boot.",
+        "image": "../assets/projects/scirocco.png",
+        "url": "https://sciroccoos.org",
+        "category": "tools"
+    },
+    {
         "title": "jaamd",
         "description": "Just Another Astro Markdown",
         "image": "../assets/projects/jaamd.png",
