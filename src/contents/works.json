@@ -31,7 +31,7 @@
         "title": "lancher",
         "description": "A minimal, local project-template manager written in Go.",
         "image": "../assets/projects/lancher.png",
-        "url": "https://lancher.dev",
+        "url": "https://github.com/Kasui92/lancher",
         "category": "tools"
     },
     {
