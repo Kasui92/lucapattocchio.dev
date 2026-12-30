@@ -7,6 +7,7 @@
         "dev": "astro dev",
         "build": "astro build",
         "preview": "astro preview",
+        "check": "astro check",
         "lint": "oxlint",
         "lint:fix": "oxlint --fix",
         "fmt": "oxfmt",
@@ -31,11 +32,13 @@
         "tailwindcss": "^4.3.5"
     },
     "devDependencies": {
+        "@astrojs/check": "^0.9.12",
         "@cloudflare/vite-plugin": "^2.2.3",
         "@types/node": "^26.6.12",
         "cf": "^1.4.0",
         "oxfmt": "^0.84.0",
         "oxlint": "^1.99.0",
+        "typescript": "^6.0.3",
         "vite-plugin-svgr": "^5.2.0"
     },
     "lint-staged": {
