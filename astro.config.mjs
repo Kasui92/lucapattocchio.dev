@@ -1,16 +1,15 @@
 import { fileURLToPath } from 'url'
 import cloudflare from '@astrojs/cloudflare'
 import react from '@astrojs/react'
-import jaab from '@jaamd/jaab'
+import jaamdSite from '@jaamd/site'
 import tailwindcss from '@tailwindcss/vite'
 // @ts-check
 import { defineConfig } from 'astro/config'
 import svgr from 'vite-plugin-svgr'
-import jaabConfig from './jaab.config.ts'
 
 // https://astro.build/config
 export default defineConfig({
-    site: jaabConfig.site,
+    site: 'https://lucapattocchio.dev',
     base: '/',
 
     vite: {
@@ -34,7 +33,19 @@ export default defineConfig({
         },
     },
 
-    integrations: [...jaab(jaabConfig), react()],
+    integrations: [
+        jaamdSite({
+            title: 'Luca Pattocchio',
+            description: 'Abstruse reflections and useless thoughts.',
+            theme: { light: 'rose-pine-dawn', dark: 'rose-pine' },
+            blog: {
+                routeBase: '/blog',
+                // The pages are in src/pages/blog/, in the site's own layout.
+                pages: false,
+            },
+        }),
+        react(),
+    ],
 
     adapter: cloudflare({
         prerenderEnvironment: 'node',

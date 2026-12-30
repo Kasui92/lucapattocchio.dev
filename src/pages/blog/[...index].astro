@@ -1,0 +1,94 @@
+---
+import { getBlogIndex, indexPagePaths } from '@jaamd/site/blog'
+import LanguageToggle from '@/components/LanguageToggle.astro'
+import TerminalHeading from '@/components/TerminalHeading.astro'
+import BlogLayout from '@/layouts/BlogLayout.astro'
+import { isoDay } from '@/libs/iso-day'
+
+export const getStaticPaths = indexPagePaths
+
+const { locale, alternates, posts, page, newerHref, olderHref, feedHref, Content, meta } = await getBlogIndex(
+    Astro.props,
+)
+
+// The header is written once, in English, for every language's list.
+const HEADER_LOCALE = 'en'
+
+const strings = {
+    en: { noPosts: '# no articles yet, check back later' },
+    it: { noPosts: '# ancora nessun articolo, ripassa più tardi' },
+}
+const t = strings[locale as keyof typeof strings] ?? strings.en
+
+// Another language has no intro of its own: its first page borrows the English one.
+const borrowsIntro = page === 1 && locale !== HEADER_LOCALE
+let Intro = Content
+if (borrowsIntro) {
+    const headerIndex = await getBlogIndex({ locale: HEADER_LOCALE })
+    Intro = headerIndex.Content
+}
+---
+
+<BlogLayout locale={locale} meta={meta}>
+    <div class="space-y-16">
+        <section class="container flex flex-col items-center" lang={HEADER_LOCALE}>
+            <TerminalHeading as="h1" command="cat" args="~/blog/README.md" />
+            <div class="jaamd-content text-muted-foreground text-md mt-4 w-full text-justify leading-7">
+                {Intro && <Intro />}
+            </div>
+        </section>
+
+        <section class="container flex flex-col items-center">
+            <div class="flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-3">
+                <TerminalHeading as="h2" command="tail -f" args="~/blog/posts.log" class="w-auto" />
+                <LanguageToggle alternates={alternates} current={locale} />
+            </div>
+            {posts.length === 0 ? (
+                <p class="text-subtle-foreground mt-4 w-full font-mono text-sm leading-7">{t.noPosts}</p>
+            ) : (
+                <ol class="mt-4 w-full space-y-6">
+                    {posts.map((post) => (
+                        <li>
+                            <div class="flex flex-wrap items-baseline gap-x-3">
+                                <time class="text-subtle-foreground font-mono text-xs" datetime={isoDay(post.date)}>
+                                    {isoDay(post.date)}
+                                </time>
+                                <a
+                                    class="underline-transition text-primary after:bg-primary text-base font-semibold"
+                                    href={post.href}
+                                >
+                                    {post.title}
+                                </a>
+                            </div>
+                            {post.description && <p class="text-muted-foreground mt-1 text-sm">{post.description}</p>}
+                        </li>
+                    ))}
+                </ol>
+            )}
+            <p class="text-subtle-foreground mt-2 w-full font-mono text-sm leading-7">
+                #{' '}
+                {newerHref && (
+                    <>
+                        <a class="text-muted-foreground" href={newerHref}>
+                            cd ..
+                        </a>{' '}
+                        ·{' '}
+                    </>
+                )}
+                {olderHref && (
+                    <>
+                        <a class="text-muted-foreground" href={olderHref}>
+                            less ~/blog/page/{page + 1}
+                        </a>{' '}
+                        ·{' '}
+                    </>
+                )}
+                {feedHref && (
+                    <a class="text-muted-foreground" href={feedHref}>
+                        rss.xml
+                    </a>
+                )}
+            </p>
+        </section>
+    </div>
+</BlogLayout>

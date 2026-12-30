@@ -1,4 +1,4 @@
-import { collections as blog } from '@jaamd/jaab/content'
+import { collections as blog } from '@jaamd/site/collections'
 import { file } from 'astro/loaders'
 import { z } from 'astro/zod'
 import { defineCollection } from 'astro:content'

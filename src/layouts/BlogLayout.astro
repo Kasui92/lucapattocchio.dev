@@ -1,0 +1,22 @@
+---
+import type { PageMeta } from '@jaamd/site/blog'
+import Meta from '@jaamd/site/Meta.astro'
+import Layout from '@/layouts/Layout.astro'
+
+interface Props {
+    /** The code of the page's language. */
+    locale: string
+    meta: PageMeta
+}
+
+const { locale, meta } = Astro.props
+---
+
+<Layout page="blog" lang={locale}>
+    <Fragment slot="head">
+        <title>{meta.title}</title>
+        <Meta {...meta} />
+    </Fragment>
+
+    <slot />
+</Layout>

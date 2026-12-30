@@ -116,11 +116,11 @@ importers:
         specifier: ^7.1.11
         version: 7.1.11(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(astro@7.5.3(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       '@jaamd/astro':
-        specifier: ^2.0.0
-        version: 2.0.0(astro@7.5.3(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(satteri@0.11.7)(supports-color@10.2.2)
-      '@jaamd/jaab':
-        specifier: ^2.0.0
-        version: 2.0.0(@tailwindcss/vite@4.3.5(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(astro@7.5.3(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(satteri@0.11.7)(supports-color@10.2.2)(tailwindcss@4.3.5)
+        specifier: ^3.0.1
+        version: 3.0.1(astro@7.5.3(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(satteri@0.11.7)(supports-color@10.2.2)
+      '@jaamd/site':
+        specifier: ^3.0.1
+        version: 3.0.1(astro@7.5.3(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(satteri@0.11.7)(supports-color@10.2.2)
       '@tailwindcss/vite':
         specifier: ^4.3.5
         version: 4.3.5(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
@@ -169,7 +169,7 @@ importers:
         version: 1.99.0
       vite-plugin-svgr:
         specifier: ^5.2.0
-        version: 5.2.0(supports-color@10.2.2)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.2.0(supports-color@10.2.2)(typescript@6.0.3)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
 
 packages:
 
@@ -997,8 +997,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@jaamd/astro@2.0.0':
-    resolution: {integrity: sha512-qzPsp6Y0Mn8qndp2tXpZtpanssxDOspAiC1tYZwtcW4uRojuakafhwik6X+E2R/EgA3ageGlOYGDmTLiwgcdjQ==}
+  '@jaamd/astro@3.0.1':
+    resolution: {integrity: sha512-XHYTxhkFfkpO9RyOh9ipNB80hEmseYufBHtE2LoQ0NbrwxeZt2ybhocMNCIXzsgMmT3OSfWxbrRZ5vYVz3wKlg==}
     engines: {node: '>=22.23.4'}
     peerDependencies:
       '@astrojs/markdown-remark': ^7.3.0
@@ -1010,8 +1010,8 @@ packages:
       '@astrojs/starlight':
         optional: true
 
-  '@jaamd/core@2.0.0':
-    resolution: {integrity: sha512-f5A97g6yz7vFnXNm79iZyrwN1dzT/zhtrKJDiJrlz67tY4LPY3naOyllArBQMqNSA8RzqWBPXAr8PZO2pXPobg==}
+  '@jaamd/core@3.0.1':
+    resolution: {integrity: sha512-nXLLePw4nNTE81skapNXT1kY++ls/XE0uWBMorZ6FDse+6jdUd9yJv9NMAj161SpFNuslOTWqMS8954eK1D2Rg==}
     engines: {node: '>=22.23.4'}
     peerDependencies:
       satteri: '>=0.10.0 <1'
@@ -1019,32 +1019,11 @@ packages:
       satteri:
         optional: true
 
-  '@jaamd/jaab@2.0.0':
-    resolution: {integrity: sha512-G1Rri2DdJcTRFCWXqdmO13Xi7MNVxfVRdche1S0OXnNhe4uDO/Vf0/pRSx9UKtOejLx9n94BVhAfT7T5YEdwXA==}
-    engines: {node: '>=22.23.4'}
-    hasBin: true
-    peerDependencies:
-      '@tailwindcss/vite': ^4.3.0
-      astro: ^7.3.0
-      tailwindcss: ^4.3.0
-    peerDependenciesMeta:
-      '@tailwindcss/vite':
-        optional: true
-      tailwindcss:
-        optional: true
-
-  '@jaamd/site@2.0.0':
-    resolution: {integrity: sha512-Kg8drUGMFnu5Y0DL9INzENe2BiLZp6SKrcf/5qwzS8ZwSzbevOR23R+G8ZXav/IMeFy68YS92FKlrLyatdQaXg==}
+  '@jaamd/site@3.0.1':
+    resolution: {integrity: sha512-97ZYFs65yy6iWoRRtUmgK2vGDC0b+2XcTb82Q21K3o1Rp0Xv6DFCo2CTXsZpEZDRDKVyayaXRkEJcT307i6jLQ==}
     engines: {node: '>=22.23.4'}
     peerDependencies:
-      '@tailwindcss/vite': ^4.3.0
-      astro: ^7.3.0
-      tailwindcss: ^4.3.0
-    peerDependenciesMeta:
-      '@tailwindcss/vite':
-        optional: true
-      tailwindcss:
-        optional: true
+      astro: ^7.3.1
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -2805,6 +2784,11 @@ packages:
   tslib@2.9.1:
     resolution: {integrity: sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==}
 
+  typescript@6.0.3:
+    resolution: {integrity: sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==}
+    engines: {node: '>=14.17'}
+    hasBin: true
+
   ufo@1.6.4:
     resolution: {integrity: sha512-JFNbkD1Svwe0KvGi8GOeLcP4kAWQ609twvCdcHxq1oSL8svv39ZuSvajcD8B+5D0eL4+s1Is2D/O6KN3qcTeRA==}
 
@@ -3752,15 +3736,15 @@ snapshots:
   '@img/sharp-win32-x64@0.35.6':
     optional: true
 
-  '@jaamd/astro@2.0.0(astro@7.5.3(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(satteri@0.11.7)(supports-color@10.2.2)':
+  '@jaamd/astro@3.0.1(astro@7.5.3(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(satteri@0.11.7)(supports-color@10.2.2)':
     dependencies:
-      '@jaamd/core': 2.0.0(satteri@0.11.7)(supports-color@10.2.2)
+      '@jaamd/core': 3.0.1(satteri@0.11.7)(supports-color@10.2.2)
       astro: 7.5.3(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
     transitivePeerDependencies:
       - satteri
       - supports-color
 
-  '@jaamd/core@2.0.0(satteri@0.11.7)(supports-color@10.2.2)':
+  '@jaamd/core@3.0.1(satteri@0.11.7)(supports-color@10.2.2)':
     dependencies:
       '@types/hast': 3.0.5
       '@types/mdast': 4.0.4
@@ -3772,38 +3756,20 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@jaamd/jaab@2.0.0(@tailwindcss/vite@4.3.5(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(astro@7.5.3(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(satteri@0.11.7)(supports-color@10.2.2)(tailwindcss@4.3.5)':
+  '@jaamd/site@3.0.1(astro@7.5.3(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(satteri@0.11.7)(supports-color@10.2.2)':
     dependencies:
       '@astrojs/rss': 4.0.20
-      '@jaamd/astro': 2.0.0(astro@7.5.3(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(satteri@0.11.7)(supports-color@10.2.2)
-      '@jaamd/site': 2.0.0(@tailwindcss/vite@4.3.5(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(astro@7.5.3(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(satteri@0.11.7)(supports-color@10.2.2)(tailwindcss@4.3.5)
-      astro: 7.5.3(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
-      github-slugger: 2.0.0
-    optionalDependencies:
-      '@tailwindcss/vite': 4.3.5(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
-      tailwindcss: 4.3.5
-    transitivePeerDependencies:
-      - '@astrojs/markdown-remark'
-      - '@astrojs/starlight'
-      - satteri
-      - supports-color
-
-  '@jaamd/site@2.0.0(@tailwindcss/vite@4.3.5(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(astro@7.5.3(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(satteri@0.11.7)(supports-color@10.2.2)(tailwindcss@4.3.5)':
-    dependencies:
       '@astrojs/sitemap': 3.7.8
-      '@jaamd/astro': 2.0.0(astro@7.5.3(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(satteri@0.11.7)(supports-color@10.2.2)
+      '@jaamd/astro': 3.0.1(astro@7.5.3(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(satteri@0.11.7)(supports-color@10.2.2)
       '@types/mdast': 4.0.4
       astro: 7.5.3(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
+      github-slugger: 2.0.0
       remark-directive: 4.0.0(supports-color@10.2.2)
       remark-gfm: 4.0.1(supports-color@10.2.2)
       remark-parse: 11.0.0(supports-color@10.2.2)
       remark-stringify: 11.0.0
       unified: 11.0.5
       unist-util-visit: 5.2.0
-      yaml: 2.9.1
-    optionalDependencies:
-      '@tailwindcss/vite': 4.3.5(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
-      tailwindcss: 4.3.5
     transitivePeerDependencies:
       - '@astrojs/markdown-remark'
       - '@astrojs/starlight'
@@ -4178,12 +4144,12 @@ snapshots:
       '@svgr/babel-plugin-transform-react-native-svg': 8.1.0(@babel/core@7.29.21(supports-color@10.2.2))
       '@svgr/babel-plugin-transform-svg-component': 8.0.0(@babel/core@7.29.21(supports-color@10.2.2))
 
-  '@svgr/core@8.1.0(supports-color@10.2.2)':
+  '@svgr/core@8.1.0(supports-color@10.2.2)(typescript@6.0.3)':
     dependencies:
       '@babel/core': 7.29.21(supports-color@10.2.2)
       '@svgr/babel-preset': 8.1.0(@babel/core@7.29.21(supports-color@10.2.2))
       camelcase: 6.3.0
-      cosmiconfig: 8.3.6
+      cosmiconfig: 8.3.6(typescript@6.0.3)
       snake-case: 3.0.4
     transitivePeerDependencies:
       - supports-color
@@ -4194,11 +4160,11 @@ snapshots:
       '@babel/types': 7.29.20
       entities: 4.5.0
 
-  '@svgr/plugin-jsx@8.1.0(@svgr/core@8.1.0(supports-color@10.2.2))(supports-color@10.2.2)':
+  '@svgr/plugin-jsx@8.1.0(@svgr/core@8.1.0(supports-color@10.2.2)(typescript@6.0.3))(supports-color@10.2.2)':
     dependencies:
       '@babel/core': 7.29.21(supports-color@10.2.2)
       '@svgr/babel-preset': 8.1.0(@babel/core@7.29.21(supports-color@10.2.2))
-      '@svgr/core': 8.1.0(supports-color@10.2.2)
+      '@svgr/core': 8.1.0(supports-color@10.2.2)(typescript@6.0.3)
       '@svgr/hast-util-to-babel-ast': 8.0.0
       svg-parser: 2.1.0
     transitivePeerDependencies:
@@ -4501,12 +4467,14 @@ snapshots:
 
   cookie@2.0.2: {}
 
-  cosmiconfig@8.3.6:
+  cosmiconfig@8.3.6(typescript@6.0.3):
     dependencies:
       import-fresh: 3.3.1
       js-yaml: 4.3.3
       parse-json: 5.2.0
       path-type: 4.0.0
+    optionalDependencies:
+      typescript: 6.0.3
 
   crossws@0.3.5:
     dependencies:
@@ -5661,6 +5629,9 @@ snapshots:
 
   tslib@2.9.1: {}
 
+  typescript@6.0.3:
+    optional: true
+
   ufo@1.6.4: {}
 
   ultrahtml@1.7.0: {}
@@ -5745,11 +5716,11 @@ snapshots:
       '@types/unist': 3.0.3
       vfile-message: 4.0.4
 
-  vite-plugin-svgr@5.2.0(supports-color@10.2.2)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)):
+  vite-plugin-svgr@5.2.0(supports-color@10.2.2)(typescript@6.0.3)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)):
     dependencies:
       '@rollup/pluginutils': 5.6.1
-      '@svgr/core': 8.1.0(supports-color@10.2.2)
-      '@svgr/plugin-jsx': 8.1.0(@svgr/core@8.1.0(supports-color@10.2.2))(supports-color@10.2.2)
+      '@svgr/core': 8.1.0(supports-color@10.2.2)(typescript@6.0.3)
+      '@svgr/plugin-jsx': 8.1.0(@svgr/core@8.1.0(supports-color@10.2.2)(typescript@6.0.3))(supports-color@10.2.2)
       vite: 8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
     transitivePeerDependencies:
       - rollup

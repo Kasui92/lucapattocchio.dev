@@ -1,0 +1,58 @@
+---
+import { getPost, postPaths } from '@jaamd/site/blog'
+import LanguageToggle from '@/components/LanguageToggle.astro'
+import BlogLayout from '@/layouts/BlogLayout.astro'
+import { isoDay } from '@/libs/iso-day'
+
+export const getStaticPaths = postPaths
+
+const { post, Content, alternates, ownHeading, indexHref, meta } = await getPost(Astro.props.post)
+const { locale } = post
+const day = isoDay(post.date)
+
+const strings = {
+    en: { backToBlog: 'Back to the blog' },
+    it: { backToBlog: 'Torna al blog' },
+}
+const t = strings[locale as keyof typeof strings] ?? strings.en
+
+// The post's file name, as the terminal shows it.
+const fileName = post.href.replace(/\/$/, '').split('/').at(-1)
+---
+
+<BlogLayout locale={locale} meta={meta}>
+    <div>
+        <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+            <p class="font-mono text-lg font-bold">
+                <span class="text-green select-none" aria-hidden="true">
+                    ❯
+                </span>{' '}
+                <span class="text-foreground">cat</span> <span class="text-secondary">~/blog/{fileName}.md</span>
+            </p>
+            <LanguageToggle alternates={alternates} current={locale} />
+        </div>
+
+        <div class="text-subtle-foreground mt-6 mb-2 flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs">
+            <time datetime={day}>{day}</time>
+            <span>{post.readingTime} min</span>
+        </div>
+
+        <article class="jaamd-content">
+            {!ownHeading && <h1>{post.title}</h1>}
+            <Content />
+        </article>
+
+        <p class="mt-10 font-mono text-sm leading-7">
+            <span class="text-green select-none" aria-hidden="true">
+                ❯
+            </span>{' '}
+            <a
+                class="underline-transition text-primary after:bg-primary font-semibold"
+                href={indexHref}
+                title={t.backToBlog}
+            >
+                cd ~/blog
+            </a>
+        </p>
+    </div>
+</BlogLayout>
