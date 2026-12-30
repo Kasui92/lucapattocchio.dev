@@ -44,5 +44,5 @@
     "lint-staged": {
         "*.{js,jsx,ts,tsx,mjs,cjs}": "pnpm run lint"
     },
-    "packageManager": "pnpm@12.3.4"
+    "packageManager": "pnpm@12.29.0"
 }
